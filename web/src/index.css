@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './styles/themes.css';
+
+/* Variables CSS personalizadas para temas */
+:root {
+  --color-terminal-bg: #0a0e14;
+  --color-terminal-surface: #0f1419;
+  --color-terminal-border: #1a1f29;
+  --color-terminal-text: #00ff41;
+  --color-terminal-textDim: #00cc33;
+  --color-terminal-accent: #00ffff;
+  --color-terminal-warning: #ffaa00;
+  --color-terminal-error: #ff0055;
+  --color-terminal-success: #00ff41;
+}
+
+/* Temas del Design System */
+[data-theme="hacker"] {
+  --color-terminal-bg: #000000;
+  --color-terminal-surface: #0A0A0A;
+  --color-terminal-border: #00FF00;
+  --color-terminal-text: #00FF00;
+  --color-terminal-textDim: #00CC00;
+  --color-terminal-accent: #00FF00;
+  --color-terminal-warning: #FFB000;
+  --color-terminal-error: #FF0000;
+  --color-terminal-success: #00FF00;
+}
+
+[data-theme="cyborg"] {
+  --color-terminal-bg: #0a0a0a;
+  --color-terminal-surface: #1a1f2e;
+  --color-terminal-border: #233554;
+  --color-terminal-text: #00ffff;
+  --color-terminal-textDim: #8892b0;
+  --color-terminal-accent: #00ffff;
+  --color-terminal-warning: #ffff00;
+  --color-terminal-error: #ff0040;
+  --color-terminal-success: #00ff00;
+}
+
+[data-theme="executive"] {
+  --color-terminal-bg: #1C1C1C;
+  --color-terminal-surface: #2A2A2A;
+  --color-terminal-border: #404040;
+  --color-terminal-text: #E8E8E8;
+  --color-terminal-textDim: #B8B8B8;
+  --color-terminal-accent: #D4AF37;
+  --color-terminal-warning: #FF9800;
+  --color-terminal-error: #F44336;
+  --color-terminal-success: #4CAF50;
+}
+
+[data-theme="corporate"] {
+  --color-terminal-bg: #ffffff;
+  --color-terminal-surface: #f8fafc;
+  --color-terminal-border: #e2e8f0;
+  --color-terminal-text: #1e293b;
+  --color-terminal-textDim: #64748b;
+  --color-terminal-accent: #1e40af;
+  --color-terminal-warning: #f59e0b;
+  --color-terminal-error: #ef4444;
+  --color-terminal-success: #10b981;
+}
+
+[data-theme="gamer"] {
+  --color-terminal-bg: #000000;
+  --color-terminal-surface: #1a1a1a;
+  --color-terminal-border: #333333;
+  --color-terminal-text: #ffffff;
+  --color-terminal-textDim: #cccccc;
+  --color-terminal-accent: #00ff00;
+  --color-terminal-warning: #ff6600;
+  --color-terminal-error: #ff0000;
+  --color-terminal-success: #00ff00;
+}
+
+[data-theme="minimalist"] {
+  --color-terminal-bg: #ffffff;
+  --color-terminal-surface: #fafafa;
+  --color-terminal-border: #e5e5e5;
+  --color-terminal-text: #000000;
+  --color-terminal-textDim: #666666;
+  --color-terminal-accent: #ff0000;
+  --color-terminal-warning: #000000;
+  --color-terminal-error: #000000;
+  --color-terminal-success: #000000;
+}
+
+[data-theme="feminine"] {
+  --color-terminal-bg: #fef7f0;
+  --color-terminal-surface: #fff8f3;
+  --color-terminal-border: #f4e8d0;
+  --color-terminal-text: #4a4a4a;
+  --color-terminal-textDim: #7a7a7a;
+  --color-terminal-accent: #ffafcc;
+  --color-terminal-warning: #ffb4a2;
+  --color-terminal-error: #ff8fa3;
+  --color-terminal-success: #95d5b2;
+}
+
+[data-theme="criminalist"] {
+  --color-terminal-bg: #F5E6D3;
+  --color-terminal-surface: #FFF8DC;
+  --color-terminal-border: #8B4513;
+  --color-terminal-text: #2F4F4F;
+  --color-terminal-textDim: #696969;
+  --color-terminal-accent: #DC143C;
+  --color-terminal-warning: #FF8C00;
+  --color-terminal-error: #DC143C;
+  --color-terminal-success: #228B22;
+}
+
+[data-theme="anime"] {
+  --color-terminal-bg: #FFFFFF;
+  --color-terminal-surface: #F0F0F0;
+  --color-terminal-border: #000000;
+  --color-terminal-text: #000000;
+  --color-terminal-textDim: #333333;
+  --color-terminal-accent: #FF1493;
+  --color-terminal-warning: #FF4500;
+  --color-terminal-error: #FF0000;
+  --color-terminal-success: #32CD32;
+}
+
+[data-theme="architect"] {
+  --color-terminal-bg: #FFFFFF;
+  --color-terminal-surface: #F8F8F8;
+  --color-terminal-border: #0055BB;
+  --color-terminal-text: #0055BB;
+  --color-terminal-textDim: #666666;
+  --color-terminal-accent: #FF6B35;
+  --color-terminal-warning: #FF6B35;
+  --color-terminal-error: #FF0000;
+  --color-terminal-success: #0055BB;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-terminal-border);
+  }
+  
+  body {
+    background-color: var(--color-terminal-bg);
+    color: var(--color-terminal-text);
+    font-family: monospace;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-surface;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-text/30 hover:bg-terminal-text/50;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .terminal-window {
+    @apply bg-terminal-surface border border-terminal-border rounded-lg shadow-2xl;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+  }
+  
+  .terminal-header {
+    @apply bg-terminal-bg border-b border-terminal-border px-4 py-2 flex items-center justify-between;
+  }
+  
+  .terminal-content {
+    @apply p-4 font-mono text-sm;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .scan-line {
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 255, 65, 0.1) 50%,
+      transparent 100%
+    );
+    animation: scan 8s linear infinite;
+  }
+  
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}

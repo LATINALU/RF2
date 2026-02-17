@@ -1,0 +1,308 @@
+/* Estilos de temas que usan variables CSS en lugar de Tailwind */
+
+body {
+  background-color: var(--color-terminal-bg);
+  color: var(--color-terminal-text);
+  font-family: monospace;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Componentes principales con variables CSS */
+.terminal-window {
+  background-color: var(--color-terminal-surface);
+  border: 1px solid var(--color-terminal-border);
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.terminal-header {
+  background-color: var(--color-terminal-bg);
+  border-bottom: 1px solid var(--color-terminal-border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.terminal-content {
+  padding: 16px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.scan-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 65, 0.1) 50%,
+    transparent 100%
+  );
+  animation: scan 8s linear infinite;
+}
+
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-terminal-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-terminal-text);
+  opacity: 0.3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.5;
+}
+
+/* Botones con variables CSS */
+.btn-primary {
+  background-color: var(--color-terminal-accent);
+  color: var(--color-terminal-bg);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: var(--color-terminal-surface);
+  color: var(--color-terminal-text);
+  border: 1px solid var(--color-terminal-border);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-terminal-accent);
+}
+
+/* Textos con variables CSS */
+.text-primary {
+  color: var(--color-terminal-text);
+}
+
+.text-secondary {
+  color: var(--color-terminal-textDim);
+}
+
+.text-accent {
+  color: var(--color-terminal-accent);
+}
+
+.text-success {
+  color: var(--color-terminal-success);
+}
+
+.text-warning {
+  color: var(--color-terminal-warning);
+}
+
+.text-error {
+  color: var(--color-terminal-error);
+}
+
+/* Fondos con variables CSS */
+.bg-primary {
+  background-color: var(--color-terminal-bg);
+}
+
+.bg-secondary {
+  background-color: var(--color-terminal-surface);
+}
+
+.bg-accent {
+  background-color: var(--color-terminal-accent);
+}
+
+/* Bordes con variables CSS */
+.border-primary {
+  border-color: var(--color-terminal-border);
+}
+
+.border-accent {
+  border-color: var(--color-terminal-accent);
+}
+
+/* Efectos especiales para temas específicos */
+[data-theme="hacker"] {
+  font-family: 'VT323', 'Courier New', monospace;
+}
+
+[data-theme="cyborg"] {
+  text-shadow: 0 0 5px var(--color-terminal-accent);
+}
+
+[data-theme="executive"] {
+  font-family: 'Cinzel', serif;
+}
+
+[data-theme="minimalist"] {
+  box-shadow: none !important;
+}
+
+[data-theme="feminine"] {
+  border-radius: 12px;
+}
+
+[data-theme="criminalist"] {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='paper' patternUnits='userSpaceOnUse' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23F5E6D3'/%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23D2691E' stroke-width='0.5' opacity='0.3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23paper)'/%3E%3C/svg%3E");
+}
+
+[data-theme="anime"] {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+[data-theme="architect"] {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='blueprint' x='0' y='0' width='50' height='50' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 50 0 L 0 0 0 50' fill='none' stroke='%230055BB' stroke-width='1' opacity='0.2'/%3E%3Ccircle cx='25' cy='25' r='10' fill='none' stroke='%230055BB' stroke-width='0.5' opacity='0.1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23blueprint)'/%3E%3C/svg%3E");
+}
+
+/* Animaciones */
+@keyframes scan {
+  0%, 100% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-terminal-accent); }
+  50% { box-shadow: 0 0 20px var(--color-terminal-accent), 0 0 30px var(--color-terminal-accent); }
+}
+
+/* Clases de utilidad */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.space-x-2 > * + * {
+  margin-left: 8px;
+}
+
+.space-y-4 > * + * {
+  margin-top: 16px;
+}
+
+.p-4 {
+  padding: 16px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}
+
+.rounded {
+  border-radius: 4px;
+}
+
+.rounded-lg {
+  border-radius: 8px;
+}
+
+.text-sm {
+  font-size: 14px;
+}
+
+.text-xs {
+  font-size: 12px;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.font-mono {
+  font-family: monospace;
+}
+
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+.hover\:border-accent:hover {
+  border-color: var(--color-terminal-accent);
+}
+
+.hover\:bg-accent:hover {
+  background-color: var(--color-terminal-accent);
+}
+
+.hover\:text-accent:hover {
+  color: var(--color-terminal-accent);
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-70 {
+  opacity: 0.7;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
